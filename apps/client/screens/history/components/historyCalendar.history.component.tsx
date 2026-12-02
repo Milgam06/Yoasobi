@@ -5,22 +5,22 @@ import { Pressable } from 'react-native';
 import { Circle, Text } from 'tamagui';
 
 type IHistoryCalendarProps = {
-  yearMonth: string;
+  calendarMonth: string;
   yoasobiDates: string[];
-  selected?: string;
+  selectedYoasobiDate?: string;
   onSelectDate: (date: string) => void;
   onMonthChange: (month: string) => void;
 };
 
 export const HistoryCalendar = memo<IHistoryCalendarProps>(
-  ({ yearMonth, yoasobiDates, selected, onSelectDate, onMonthChange }) => {
+  ({ calendarMonth, yoasobiDates, selectedYoasobiDate, onSelectDate, onMonthChange }) => {
     const renderDayComponent = useCallback<React.FC<{ date?: DateData }>>(
       ({ date }) => {
         if (!date) {
           return null;
         }
         const enabled = yoasobiDates.includes(date.dateString);
-        const active = selected === date.dateString;
+        const active = selectedYoasobiDate === date.dateString;
         return (
           <Pressable
             disabled={!enabled}
@@ -51,12 +51,12 @@ export const HistoryCalendar = memo<IHistoryCalendarProps>(
           </Pressable>
         );
       },
-      [yoasobiDates, onSelectDate, selected],
+      [yoasobiDates, selectedYoasobiDate, onSelectDate],
     );
 
     return (
-      <BlurBox px="$size.x3">
-        <Calendar yearMonth={yearMonth} onMonthChange={onMonthChange} dayComponent={renderDayComponent} />
+      <BlurBox px="$size.x2">
+        <Calendar calendarMonth={calendarMonth} onMonthChange={onMonthChange} dayComponent={renderDayComponent} />
       </BlurBox>
     );
   },

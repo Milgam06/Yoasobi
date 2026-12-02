@@ -16,12 +16,12 @@ LocaleConfig.locales.ko = {
 LocaleConfig.defaultLocale = 'ko';
 
 type ICalendarProps = Pick<CalendarProps, 'dayComponent'> & {
-  yearMonth: string;
+  calendarMonth: string;
   onMonthChange: (yearMonth: string) => void;
 };
 
-export const Calendar = memo<ICalendarProps>(({ yearMonth, onMonthChange, dayComponent }) => {
-  const [year, month] = yearMonth.split('-').map(Number);
+export const Calendar = memo<ICalendarProps>(({ calendarMonth, onMonthChange, dayComponent }) => {
+  const [year, month] = calendarMonth.split('-').map(Number);
 
   const moveMonth = useCallback(
     (offset: number) => {
@@ -41,26 +41,27 @@ export const Calendar = memo<ICalendarProps>(({ yearMonth, onMonthChange, dayCom
 
   return (
     <Stack>
-      <Stack flexDirection="row" items="center">
-        <Text flex={1} color="$colors.moonSoftWhite" fontSize="$7" fontWeight="$800">
+      <Stack flexDirection="row" justify="space-between" items="center" px="$size.x4">
+        <Text color="$colors.moonSoftWhite" fontSize="$7" fontWeight="$800">
           {year}년 {month}월
         </Text>
-        {[-1, 1].map((offset) => (
-          <Stack
-            key={offset}
-            width="$size.x11"
-            aspectRatio={1}
-            items="center"
-            justify="center"
-            onPress={offset < 0 ? handlePreviousMonth : handleNextMonth}>
-            <Text color="$colors.moonSoftWhite" fontSize="$8">
-              {offset < 0 ? '‹' : '›'}
-            </Text>
-          </Stack>
-        ))}
+        <Stack flexDirection="row" items="center" gap="$size.x4">
+          {[-1, 1].map((offset) => (
+            <Stack
+              key={offset}
+              px="$size.x2"
+              items="center"
+              justify="center"
+              onPress={offset < 0 ? handlePreviousMonth : handleNextMonth}>
+              <Text color="$colors.moonSoftWhite" fontSize="$8" fontWeight="$600">
+                {offset < 0 ? '‹' : '›'}
+              </Text>
+            </Stack>
+          ))}
+        </Stack>
       </Stack>
       <RNCalendar
-        initialDate={yearMonth + '-01'}
+        initialDate={calendarMonth + '-01'}
         hideExtraDays
         hideArrows
         renderHeader={() => null}
