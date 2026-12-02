@@ -1,0 +1,17 @@
+query GetHistories {
+  getYoasobisWithHistory {
+    yoasobis {
+      id
+      yoasobiDate
+      duration
+      history {
+        id
+        title
+        note
+        image
+      }
+    }
+  }
+}
+
+
