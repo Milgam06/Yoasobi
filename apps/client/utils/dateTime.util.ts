@@ -91,11 +91,18 @@ export const parseDateTime = (dateTime: string): Date => {
   return parsedDate;
 };
 
-export const extractDateTimeString = ({ dateTime }: { dateTime: Date }) => {
+export const extractDateTimeString = ({
+  dateTime,
+}: {
+  dateTime: Date;
+}): { year: string; month: string; dayOfMonth: string; hours: string; minutes: string; seconds: string } => {
   const dateTimeString = dateTime.toISOString();
   return {
     year: dateTimeString.slice(0, 4),
     month: dateTimeString.slice(5, 7),
     dayOfMonth: dateTimeString.slice(8, 10),
+    hours: dateTimeString.slice(11, 13),
+    minutes: dateTimeString.slice(14, 16),
+    seconds: dateTimeString.slice(17, 19),
   };
 };
