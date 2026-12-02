@@ -40,10 +40,11 @@ export const HistoryDetailImageSlider = memo<IHistoryDetailImageSliderProps>(({ 
           pagingEnabled
           showsHorizontalScrollIndicator={false}
           scrollEventThrottle={32}
+          style={{ borderRadius: 12 }}
           onScroll={handleSwipeImage}>
           {images.map((uri, i) => (
             <Stack key={i} width={width} items="center" justify="center">
-              <Image source={{ uri }} style={{ width: width - 12, aspectRatio: 16 / 9, borderRadius: 12 }} />
+              <Image source={{ uri }} style={{ width: width - 8, aspectRatio: 16 / 9, borderRadius: 12 }} />
             </Stack>
           ))}
         </ScrollView>
