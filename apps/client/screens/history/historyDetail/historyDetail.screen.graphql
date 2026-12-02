@@ -1,0 +1,14 @@
+query GetHistoryWithYoasobi($input: GetHistoryWithYoasobiInputDto!) {
+  getHistoryWithYoasobi(input: $input) {
+    history {
+      id
+      title
+      note
+      image
+    }
+    yoasobi {
+      yoasobiDate
+      duration
+    }
+  }
+}
