@@ -31,3 +31,4 @@ if (!isPlatformWeb) {
 }
 
 export const supabaseAuth = supabase.auth;
+export const supabaseStorage = supabase.storage;
