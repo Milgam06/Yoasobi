@@ -7,6 +7,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { Button, ScrollView, Spinner, Stack, Text } from 'tamagui';
 import { useHistoryDetail } from './hooks';
 import { HistoryDetailImageSlider, HistoryDetailNoteBox } from './components';
+import { useHistoryImages } from '../hooks';
 
 export const HistoryDetailScreen = memo(() => {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -15,6 +16,7 @@ export const HistoryDetailScreen = memo(() => {
   const { userTimeZone } = useDateTime();
 
   const { yoasobi, history, error, refetch } = useHistoryDetail({ id });
+  const imageUrls = useHistoryImages(history?.image ?? []);
 
   const localYoasobiDateTimeString = useMemo(() => {
     if (!userTimeZone || !yoasobi?.yoasobiDate) {
@@ -68,7 +70,7 @@ export const HistoryDetailScreen = memo(() => {
                 </Text>
               </Stack>
               <Stack width="$fluid" gap="$size.x5">
-                <HistoryDetailImageSlider images={history.image} />
+                <HistoryDetailImageSlider images={imageUrls} />
                 <HistoryDetailNoteBox note={history.note} />
               </Stack>
             </Stack>
