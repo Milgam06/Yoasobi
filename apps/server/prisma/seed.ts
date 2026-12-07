@@ -157,7 +157,7 @@ async function main() {
     create: {
       yoasobiId: testYoasobi2.id,
       userId: testUser1.id,
-      title: '',
+      title: '새벽 한강',
       note: '오늘 밤도 즐거운 밤산책이었다!',
       image: [
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsD3Db87V9012ZNhPVe5_1D1pvnrUUDROjrFOwwaJ9Hw&s=10',
