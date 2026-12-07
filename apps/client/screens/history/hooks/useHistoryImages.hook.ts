@@ -9,11 +9,11 @@ export const useHistoryImages = (sourceImages: string[]) => {
     const request: { active: boolean; timer?: NodeJS.Timeout } = { active: true };
 
     const refreshImages = async () => {
-      const urls = await getHistoryImageUrls(sourceImages);
+      const signedImageUrls = await getHistoryImageUrls(sourceImages);
       if (!request.active) {
         return;
       }
-      setImageUrls(urls);
+      setImageUrls(signedImageUrls);
       if (sourceImages.length) {
         request.timer = setTimeout(refreshImages, 55 * 60_000);
       }
