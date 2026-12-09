@@ -11,7 +11,7 @@ import { useHistoryImages } from '../hooks';
 
 export const HistoryDetailScreen = memo(() => {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter();
+  const route = useRouter();
   const navbarHeight = useBottomTabBarHeight();
   const { userTimeZone } = useDateTime();
 
@@ -29,8 +29,8 @@ export const HistoryDetailScreen = memo(() => {
   }, [userTimeZone, yoasobi?.yoasobiDate]);
 
   const handleBack = useCallback(() => {
-    router.dismissTo('/history');
-  }, [router]);
+    route.dismissTo('/history');
+  }, [route]);
 
   const handleRetry = useCallback(async () => {
     try {

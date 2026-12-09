@@ -1,15 +1,16 @@
 import { DefaultLayout } from '@/components';
 import { useDateTime } from '@/providers';
 import { extractDateTimeString, getUtcToLocalUtil } from '@/utils';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useBottomTabBarHeight } from 'expo-router/js-tabs';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { Button, ScrollView, Spinner, Stack, Text } from 'tamagui';
 import { HistoryCalendar, HistoryDetailBox } from './components';
 import { useHistories } from './hooks';
 
 export const HistoryScreen = memo(() => {
-  const router = useRouter();
+  const route = useRouter();
+  const { selectedYoasobiId } = useLocalSearchParams<{ selectedYoasobiId?: string }>();
   const navbarHeight = useBottomTabBarHeight();
   const { userTimeZone, userLocalDate, refreshDateTime } = useDateTime();
   const [selectedMonth, setSelectedMonth] = useState<string>();
@@ -38,7 +39,6 @@ export const HistoryScreen = memo(() => {
     const filteredYoasobis = formattedYoasobis.filter(({ calendarDate }) =>
       calendarDate.startsWith(`${calendarMonth}-`),
     );
-
     return filteredYoasobis;
   }, [finishedYoasobis, userTimeZone, calendarMonth]);
 
@@ -48,6 +48,7 @@ export const HistoryScreen = memo(() => {
   }, [monthlyYoasobis]);
 
   const monthlyTotalDuration = monthlyYoasobis.reduce((total, { duration }) => total + duration, 0);
+
   const selectedYoasobi = useMemo(() => {
     const yoasobiForSelectedDate = monthlyYoasobis.find(({ calendarDate }) => calendarDate === selectedDate);
     if (!yoasobiForSelectedDate) {
@@ -64,17 +65,38 @@ export const HistoryScreen = memo(() => {
     setSelectedDate(undefined);
   }, []);
 
-  const handleOpenDetail = useCallback(() => {
+  const handleMoveHistoryDetail = useCallback(() => {
     if (selectedYoasobi?.history) {
-      router.push({ pathname: '/history/[id]', params: { id: selectedYoasobi.history.id } });
+      route.push({ pathname: '/history/[id]', params: { id: selectedYoasobi.history.id } });
     }
-  }, [router, selectedYoasobi]);
+  }, [route, selectedYoasobi]);
+
+  const handleMoveCreateHistory = useCallback(() => {
+    if (selectedYoasobi && !selectedYoasobi.history) {
+      route.push({ pathname: '/history/createHistory', params: { yoasobiId: selectedYoasobi.id } });
+    }
+  }, [route, selectedYoasobi]);
 
   const handleFocus = useCallback(() => {
     refreshDateTime();
   }, [refreshDateTime]);
 
   useFocusEffect(handleFocus);
+
+  useEffect(() => {
+    if (!selectedYoasobiId) {
+      return;
+    }
+    const createdYoasobi = finishedYoasobis?.find(({ id }) => id === selectedYoasobiId);
+    if (!createdYoasobi || !userTimeZone) {
+      return;
+    }
+    const dateTime = getUtcToLocalUtil({ utcDate: new Date(createdYoasobi.yoasobiDate), timeZone: userTimeZone });
+    const { year, month, dayOfMonth } = extractDateTimeString({ dateTime });
+    setSelectedMonth(`${year}-${month}`);
+    setSelectedDate(`${year}-${month}-${dayOfMonth}`);
+    route.setParams({ selectedYoasobiId: undefined });
+  }, [finishedYoasobis, route, selectedYoasobiId, userTimeZone]);
 
   return (
     <DefaultLayout isBlur hasHeader>
@@ -107,12 +129,17 @@ export const HistoryScreen = memo(() => {
                   이달 {monthlyYoasobis.length}회 · {monthlyTotalDuration}분
                 </Text>
               </Stack>
-              {selectedYoasobi?.history ? (
-                <HistoryDetailBox yoasobi={selectedYoasobi} onOpen={handleOpenDetail} />
+              {selectedYoasobi ? (
+                <HistoryDetailBox
+                  yoasobi={selectedYoasobi}
+                  onOpen={selectedYoasobi.history ? handleMoveHistoryDetail : handleMoveCreateHistory}
+                />
               ) : (
-                <Text color="$colors.moonSoftWhite">
-                  {selectedYoasobi ? '아직 yoasobi에 history가 없어요' : '이달 산책 기록이 없어요'}
-                </Text>
+                <Stack width="$fluid" justify="center" items="center">
+                  <Text fontSize="$4" fontWeight="$700" py="$size.x4" color="$colors.moonSoftWhite">
+                    이 달 요아소비 기록이 없어요 ...
+                  </Text>
+                </Stack>
               )}
             </>
           )}
