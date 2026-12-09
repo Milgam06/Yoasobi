@@ -1,11 +1,11 @@
-import { Alert, BlurBox, DefaultLayout } from '@/components';
+import { Alert, BlurBox, Button, DefaultLayout } from '@/components';
 import { useDateTime } from '@/providers';
 import { extractDateTimeString, getUtcToLocalUtil } from '@/utils';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { memo, useCallback, useMemo } from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
-import { AlertDialog, Button, ScrollView, Spinner, Stack, Text } from 'tamagui';
+import { AlertDialog, ScrollView, Spinner, Stack, Text } from 'tamagui';
 import { useCreateHistory } from './hooks';
 import { HistoryImageInput, HistoryNoteInput, HistoryTitleInput } from './components';
 
@@ -97,17 +97,7 @@ export const CreateHistoryScreen = memo(() => {
                     <Text fontSize="$4" fontWeight="$700" py="$size.x4" color="$colors.moonSoftWhite">
                       산책 정보가 없어 기록을 작성할 수 없어요.
                     </Text>
-                    <Button
-                      height="auto"
-                      bg="$colors.midnightPurple"
-                      px="$size.x4"
-                      py="$size.x2"
-                      pressStyle={{
-                        bg: '$colors.midnightPurple',
-                        opacity: 0.8,
-                        scale: 0.98,
-                      }}
-                      onPress={handleRetry}>
+                    <Button bg="$colors.midnightPurple" px="$size.x4" onPress={handleRetry}>
                       <Text fontSize="$4" fontWeight="$700" color="$colors.moonSoftWhite">
                         다시 시도
                       </Text>
@@ -136,10 +126,7 @@ export const CreateHistoryScreen = memo(() => {
                       </Stack>
                     </BlurBox>
                     <Button
-                      height="$fit"
-                      py="$size.x4"
-                      bg="$colors.lampYellow"
-                      color="$colors.streetBlack"
+                      py="$size.x3"
                       disabled={!canCreate}
                       opacity={canCreate || isCreating ? 1 : 0.6}
                       onPress={handleCreate}>
@@ -168,15 +155,7 @@ export const CreateHistoryScreen = memo(() => {
             </AlertDialog.Title>
             <AlertDialog.Description color="$colors.moonSoftWhite">{alertMessage}</AlertDialog.Description>
           </Stack>
-          <Button
-            height="$fit"
-            bg="$colors.lampYellow"
-            disabled={!alertMessage}
-            pressStyle={{
-              bg: '$colors.lampYellow',
-              opacity: 0.8,
-            }}
-            onPress={handleCloseAlert}>
+          <Button disabled={!alertMessage} onPress={handleCloseAlert}>
             <Text fontSize="$5" fontWeight="$700" color="$colors.midnightPurple">
               확인
             </Text>

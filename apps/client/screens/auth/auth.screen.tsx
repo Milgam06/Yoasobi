@@ -1,7 +1,7 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { Alert, BlurBox, LinearGradientLayout } from '@/components';
+import { Alert, BlurBox, Button, LinearGradientLayout } from '@/components';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { Button, Input, ScrollView, Separator, Stack, Text } from 'tamagui';
+import { Input, ScrollView, Separator, Stack, Text } from 'tamagui';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons/faUser';
@@ -179,22 +179,7 @@ const LoginBox = memo<ILoginBoxProps>(
           </Stack>
         </Stack>
         <Stack width="$fluid" items="center" gap="$size.x2_5">
-          <Button
-            width="$fluid"
-            height="$fit"
-            py="$size.x4"
-            disabled={!hasInputValues}
-            opacity={hasInputValues ? 1 : 0.8}
-            bg="$colors.lampYellow"
-            borderTopLeftRadius="$size.x4"
-            borderTopRightRadius="$size.x4"
-            borderBottomLeftRadius="$size.x4"
-            borderBottomRightRadius="$size.x4"
-            pressStyle={{
-              bg: '$colors.lampYellow',
-              opacity: 0.8,
-            }}
-            onPress={onPressLogin}>
+          <Button width="$fluid" disabled={!hasInputValues} opacity={hasInputValues ? 1 : 0.8} onPress={onPressLogin}>
             <Text fontSize="$8" fontWeight="$600" color="$colors.midnightPurple">
               로그인
             </Text>
@@ -366,22 +351,7 @@ const SignUpBox = memo<ISignUpBoxProps>(
           </BlurBox>
         </Stack>
         <Stack width="$fluid" items="center" gap="$size.x2_5">
-          <Button
-            width="$fluid"
-            height="$fit"
-            py="$size.x4"
-            disabled={!hasInputValues}
-            opacity={hasInputValues ? 1 : 0.8}
-            bg="$colors.lampYellow"
-            borderTopLeftRadius="$size.x4"
-            borderTopRightRadius="$size.x4"
-            borderBottomLeftRadius="$size.x4"
-            borderBottomRightRadius="$size.x4"
-            pressStyle={{
-              bg: '$colors.lampYellow',
-              opacity: 0.8,
-            }}
-            onPress={onPressSignUp}>
+          <Button width="$fluid" disabled={!hasInputValues} opacity={hasInputValues ? 1 : 0.8} onPress={onPressSignUp}>
             <Text fontSize="$8" fontWeight="$600" color="$colors.midnightPurple">
               가입하고 시작하기
             </Text>
@@ -576,8 +546,8 @@ export const AuthScreen = memo<IAuthScreenProps>(({ authType }) => {
           contentBorderRadius={12}>
           <Stack gap="$size.x3">
             <Text color="$colors.moonSoftWhite">프로필을 불러오지 못했어요. 다시 시도해 주세요.</Text>
-            <Button height="$size.x10" onPress={retryAppUser}>
-              <Text fontWeight="$700" color="$colors.lampYellow">
+            <Button onPress={retryAppUser}>
+              <Text fontWeight="$700" color="$colors.midnightPurple">
                 재시도
               </Text>
             </Button>
@@ -610,17 +580,7 @@ export const AuthScreen = memo<IAuthScreenProps>(({ authType }) => {
               </Text>
             </Stack>
             <Separator width="$fluid" borderColor="#ffffff1f" />
-            <Button
-              width="$fluid"
-              height="$fit"
-              py="$size.x3"
-              bg="$colors.lampYellow"
-              borderTopLeftRadius="$size.x3"
-              borderTopRightRadius="$size.x3"
-              borderBottomLeftRadius="$size.x3"
-              borderBottomRightRadius="$size.x3"
-              pressStyle={{ bg: '$colors.lampYellow', opacity: 0.8 }}
-              onPress={handleCloseAuthError}>
+            <Button width="$fluid" onPress={handleCloseAuthError}>
               <Text fontSize="$6" fontWeight="$900" color="$colors.midnightPurple">
                 확인
               </Text>

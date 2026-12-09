@@ -1,10 +1,10 @@
-import { DefaultLayout } from '@/components';
+import { Button, DefaultLayout } from '@/components';
 import { useDateTime } from '@/providers';
 import { extractDateTimeString, getUtcToLocalUtil } from '@/utils';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { memo, useCallback, useMemo } from 'react';
-import { Button, ScrollView, Spinner, Stack, Text } from 'tamagui';
+import { ScrollView, Spinner, Stack, Text } from 'tamagui';
 import { useHistoryDetail } from './hooks';
 import { HistoryDetailImageSlider, HistoryDetailNoteBox } from './components';
 import { useHistoryImages } from '../hooks';
@@ -52,8 +52,8 @@ export const HistoryDetailScreen = memo(() => {
           {error && (
             <Stack gap="$size.x2">
               <Text color="$colors.moonSoftWhite">산책 기록을 불러오지 못했어요.</Text>
-              <Button height="$size.x10" onPress={handleRetry}>
-                <Text fontWeight="$700" color="$colors.lampYellow">
+              <Button onPress={handleRetry}>
+                <Text fontWeight="$700" color="$colors.midnightPurple">
                   재시도
                 </Text>
               </Button>

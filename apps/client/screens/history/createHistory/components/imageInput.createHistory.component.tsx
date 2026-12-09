@@ -2,8 +2,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faImage } from '@fortawesome/free-solid-svg-icons';
 import { ImagePickerAsset } from 'expo-image-picker';
 import { memo, useCallback } from 'react';
-import { Button, Image, ScrollView, Stack, Text } from 'tamagui';
+import { Image, ScrollView, Stack, Text } from 'tamagui';
 import { config } from '@/tamagui.config';
+import { Button } from '@/components';
 
 type IHistoryImageInputProps = {
   images: ImagePickerAsset[];
@@ -33,11 +34,12 @@ const HistoryImagePreview = memo<{
         height="$size.x6"
         p={0}
         bg="$colors.streetBlack"
-        color="$colors.moonSoftWhite"
         opacity={0.85}
         disabled={disabled}
         onPress={handleRemove}>
-        <Text fontSize="$4">×</Text>
+        <Text fontSize="$4" color="$colors.moonSoftWhite">
+          ×
+        </Text>
       </Button>
     </Stack>
   );

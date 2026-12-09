@@ -1,7 +1,7 @@
-import { BlurBox, LinearGradientLayout } from '@/components';
+import { BlurBox, Button, LinearGradientLayout } from '@/components';
 import { useRouter } from 'expo-router';
 import { memo, useCallback } from 'react';
-import { Button, Stack, Text } from 'tamagui';
+import { Stack, Text } from 'tamagui';
 
 export const GreetingScreen = memo(() => {
   const route = useRouter();
@@ -45,40 +45,19 @@ export const GreetingScreen = memo(() => {
           </BlurBox>
         </Stack>
         <Stack width="$fluid" items="center" gap="$size.x3">
-          <Button
-            width="$fluid"
-            height="auto"
-            bg="$colors.moonSoftWhite"
-            py="$size.x3"
-            borderTopLeftRadius="$size.x5"
-            borderTopRightRadius="$size.x5"
-            borderBottomLeftRadius="$size.x5"
-            borderBottomRightRadius="$size.x5"
-            pressStyle={{
-              bg: '$colors.moonSoftWhite',
-              opacity: 0.8,
-            }}
-            onPress={handlePressStart}>
+          <Button width="$fluid" bg="$colors.moonSoftWhite" onPress={handlePressStart}>
             <Text fontSize="$8" fontWeight="$800" color="$colors.midnightPurple">
               시작하기
             </Text>
           </Button>
           <Button
             width="$fluid"
-            height="auto"
             bg="$colors.midnightPurple"
             borderWidth={1}
             borderColor="$colors.cloudGray"
-            py="$size.x3"
-            borderTopLeftRadius="$size.x5"
-            borderTopRightRadius="$size.x5"
-            borderBottomLeftRadius="$size.x5"
-            borderBottomRightRadius="$size.x5"
             pressStyle={{
-              bg: '$colors.midnightPurple',
               borderWidth: 1,
               borderColor: '$colors.cloudGray',
-              opacity: 0.8,
             }}
             onPress={handlePressLogin}>
             <Text fontSize="$8" fontWeight="$800" color="$colors.moonSoftWhite">
