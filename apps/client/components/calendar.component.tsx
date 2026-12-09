@@ -61,6 +61,7 @@ export const Calendar = memo<ICalendarProps>(({ calendarMonth, onMonthChange, da
         </Stack>
       </Stack>
       <RNCalendar
+        key={calendarMonth}
         initialDate={calendarMonth + '-01'}
         hideExtraDays
         hideArrows
