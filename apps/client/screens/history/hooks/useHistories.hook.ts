@@ -2,11 +2,7 @@ import { useGetHistoriesLazyQuery } from '@/libs';
 import { useDateTime } from '@/providers';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-
-const getYoasobiFinishedTime = ({ yoasobiDate, duration }: { yoasobiDate: string; duration: number }): number => {
-  const finishedTime = Date.parse(yoasobiDate) + duration * 60_000;
-  return finishedTime;
-};
+import { getYoasobiFinishedTime } from '../utils';
 
 export const useHistories = () => {
   const { utcDate } = useDateTime();
