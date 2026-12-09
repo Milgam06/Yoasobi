@@ -9,6 +9,8 @@ import { useHistoryDetail } from './hooks';
 import { HistoryDetailImageSlider, HistoryDetailNoteBox } from './components';
 import { useHistoryImages } from '../hooks';
 
+const EMPTY_IMAGES: string[] = [];
+
 export const HistoryDetailScreen = memo(() => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const route = useRouter();
@@ -16,7 +18,7 @@ export const HistoryDetailScreen = memo(() => {
   const { userTimeZone } = useDateTime();
 
   const { yoasobi, history, error, refetch } = useHistoryDetail({ id });
-  const imageUrls = useHistoryImages(history?.image ?? []);
+  const imageUrls = useHistoryImages(history?.image ?? EMPTY_IMAGES);
 
   const localYoasobiDateTimeString = useMemo(() => {
     if (!userTimeZone || !yoasobi?.yoasobiDate) {
