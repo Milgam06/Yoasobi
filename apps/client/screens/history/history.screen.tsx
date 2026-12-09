@@ -52,7 +52,7 @@ export const HistoryScreen = memo(() => {
   const selectedYoasobi = useMemo(() => {
     const yoasobiForSelectedDate = monthlyYoasobis.find(({ calendarDate }) => calendarDate === selectedDate);
     if (!yoasobiForSelectedDate) {
-      return monthlyYoasobis[monthlyYoasobis.length - 1];
+      return monthlyYoasobis[0];
     }
     return yoasobiForSelectedDate;
   }, [monthlyYoasobis, selectedDate]);
