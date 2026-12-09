@@ -263,6 +263,13 @@ export type GetExistingUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetExistingUserQuery = { __typename?: 'Query', getUser: { __typename?: 'GetUserOutputDto', user?: { __typename?: 'UserEntity', id: string, name: string, timezone: string, createdAt: string, updatedAt: string } | null } };
 
+export type CreateHistoryMutationVariables = Exact<{
+  input: CreateHistoryInputDto;
+}>;
+
+
+export type CreateHistoryMutation = { __typename?: 'Mutation', createHistory: { __typename?: 'CreateHistoryOutputDto', historyId: string } };
+
 export type GetHistoriesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -388,6 +395,39 @@ export type GetExistingUserQueryHookResult = ReturnType<typeof useGetExistingUse
 export type GetExistingUserLazyQueryHookResult = ReturnType<typeof useGetExistingUserLazyQuery>;
 export type GetExistingUserSuspenseQueryHookResult = ReturnType<typeof useGetExistingUserSuspenseQuery>;
 export type GetExistingUserQueryResult = Apollo.QueryResult<GetExistingUserQuery, GetExistingUserQueryVariables>;
+export const CreateHistoryDocument = gql`
+    mutation CreateHistory($input: CreateHistoryInputDto!) {
+  createHistory(input: $input) {
+    historyId
+  }
+}
+    `;
+export type CreateHistoryMutationFn = Apollo.MutationFunction<CreateHistoryMutation, CreateHistoryMutationVariables>;
+
+/**
+ * __useCreateHistoryMutation__
+ *
+ * To run a mutation, you first call `useCreateHistoryMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateHistoryMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createHistoryMutation, { data, loading, error }] = useCreateHistoryMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useCreateHistoryMutation(baseOptions?: Apollo.MutationHookOptions<CreateHistoryMutation, CreateHistoryMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateHistoryMutation, CreateHistoryMutationVariables>(CreateHistoryDocument, options);
+      }
+export type CreateHistoryMutationHookResult = ReturnType<typeof useCreateHistoryMutation>;
+export type CreateHistoryMutationResult = Apollo.MutationResult<CreateHistoryMutation>;
+export type CreateHistoryMutationOptions = Apollo.BaseMutationOptions<CreateHistoryMutation, CreateHistoryMutationVariables>;
 export const GetHistoriesDocument = gql`
     query GetHistories {
   getYoasobisWithHistory {
