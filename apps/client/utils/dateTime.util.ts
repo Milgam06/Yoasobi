@@ -1,4 +1,4 @@
-import type { DayOfWeek } from '@/libs';
+import { DayOfWeek } from '@/libs';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
@@ -8,11 +8,6 @@ dayjs.extend(timezone);
 
 type IUtcUtilInput = {
   utcDate: Date;
-  timeZone: string;
-};
-
-type ILocalUtilInput = {
-  localDate: Date;
   timeZone: string;
 };
 
@@ -26,12 +21,6 @@ const DAY_OF_WEEK_INDEX_MAP: Record<DayOfWeek, number> = {
   THURSDAY: 4,
   FRIDAY: 5,
   SATURDAY: 6,
-};
-
-type IGetDateByDayOfWeekInput = {
-  weekStartUtcDate: Date;
-  dayOfWeek: DayOfWeek;
-  timeZone: string;
 };
 
 export const getUtcToLocalUtil = ({ utcDate, timeZone }: IUtcUtilInput): Date => {
@@ -55,14 +44,22 @@ export const getUtcToLocalUtil = ({ utcDate, timeZone }: IUtcUtilInput): Date =>
   return localDate;
 };
 
-export const getDateByDayOfWeekUtil = ({ weekStartUtcDate, dayOfWeek, timeZone }: IGetDateByDayOfWeekInput): Date => {
+export const getDateByDayOfWeekUtil = ({
+  weekStartUtcDate,
+  dayOfWeek,
+  timeZone,
+}: {
+  weekStartUtcDate: Date;
+  dayOfWeek: DayOfWeek;
+  timeZone: string;
+}): Date => {
   const localWeekStartDate = getUtcToLocalUtil({ utcDate: weekStartUtcDate, timeZone });
   const date = dayjs.utc(localWeekStartDate).add(DAY_OF_WEEK_INDEX_MAP[dayOfWeek], 'day').format('YYYY-MM-DD');
   const dateByDayOfWeek = dayjs.tz(date, timeZone).toDate();
   return dateByDayOfWeek;
 };
 
-export const getLocalToUtcUtil = ({ localDate, timeZone }: ILocalUtilInput): Date => {
+export const getLocalToUtcUtil = ({ localDate, timeZone }: { localDate: Date; timeZone: string }): Date => {
   const year = localDate.getUTCFullYear();
   if (Number.isNaN(year) || year < 100 || year > 9999) {
     throw new RangeError('Invalid local date-time');
@@ -92,4 +89,20 @@ export const parseDateTime = (dateTime: string): Date => {
     throw new Error(`Invalid DateTime: ${dateTime}`);
   }
   return parsedDate;
+};
+
+export const extractDateTimeString = ({
+  dateTime,
+}: {
+  dateTime: Date;
+}): { year: string; month: string; dayOfMonth: string; hours: string; minutes: string; seconds: string } => {
+  const dateTimeString = dateTime.toISOString();
+  return {
+    year: dateTimeString.slice(0, 4),
+    month: dateTimeString.slice(5, 7),
+    dayOfMonth: dateTimeString.slice(8, 10),
+    hours: dateTimeString.slice(11, 13),
+    minutes: dateTimeString.slice(14, 16),
+    seconds: dateTimeString.slice(17, 19),
+  };
 };

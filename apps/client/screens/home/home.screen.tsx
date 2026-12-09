@@ -1,4 +1,4 @@
-import { Alert, BlurBox, DefaultLayout } from '@/components';
+import { Alert, BlurBox, Button, DefaultLayout } from '@/components';
 import {
   DAY_OF_WEEK_ARRAY,
   DAY_OF_WEEK_TEXT,
@@ -20,7 +20,6 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import RNDateTimePicker, { DateTimePickerChangeEvent } from '@react-native-community/datetimepicker';
 import {
   AlertDialog,
-  Button,
   ColorTokens,
   Progress,
   RadioGroup,
@@ -818,20 +817,11 @@ export const HomeScreen = memo(() => {
             이번 주 기록을 확인하지 못했어요.
           </Text>
           <Button
-            height="auto"
             bg="$colors.moonSoftWhite"
-            py="$size.x3"
-            borderTopLeftRadius="$size.x5"
-            borderTopRightRadius="$size.x5"
-            borderBottomLeftRadius="$size.x5"
-            borderBottomRightRadius="$size.x5"
-            pressStyle={{
-              bg: '$colors.moonSoftWhite',
-              opacity: 0.8,
-            }}
+            px="$size.x4"
             disabled={isCreatingYoasobi}
             onPress={() => setHomeScreenAlert('fetchingIssue')}>
-            <Text fontSize="$8" fontWeight="$800" color="$colors.midnightPurple">
+            <Text fontSize="$4" fontWeight="$700" color="$colors.midnightPurple">
               다시 시도
             </Text>
           </Button>
@@ -886,20 +876,8 @@ export const HomeScreen = memo(() => {
                         </Text>
                       </Stack>
                       <Button
-                        height="auto"
-                        px="$size.x2"
-                        py="$size.x2"
                         bg="$colors.midnightPurple"
                         borderColor="$colors.cloudGray"
-                        borderTopLeftRadius="$size.x2"
-                        borderTopRightRadius="$size.x2"
-                        borderBottomLeftRadius="$size.x2"
-                        borderBottomRightRadius="$size.x2"
-                        pressStyle={{
-                          bg: '$colors.midnightPurple',
-                          opacity: 0.8,
-                          scale: 0.98,
-                        }}
                         onPress={() => setHomeScreenAlert('creationIssue')}>
                         <Text fontWeight="$700" color="$colors.lampYellow">
                           기록 확인
@@ -908,22 +886,7 @@ export const HomeScreen = memo(() => {
                     </Stack>
                   </BlurBox>
                 ) : (
-                  <Button
-                    width="$fluid"
-                    height="auto"
-                    py="$size.x2"
-                    bg="$colors.lampYellow"
-                    borderTopLeftRadius="$size.x4"
-                    borderTopRightRadius="$size.x4"
-                    borderBottomLeftRadius="$size.x4"
-                    borderBottomRightRadius="$size.x4"
-                    pressStyle={{
-                      bg: '$colors.lampYellow',
-                      opacity: 0.8,
-                      scale: 0.98,
-                    }}
-                    disabled={!createAllowedCondition}
-                    onPress={handlePressCreateYoasobi}>
+                  <Button width="$fluid" disabled={!createAllowedCondition} onPress={handlePressCreateYoasobi}>
                     <Text fontSize="$8" fontWeight="$800" color="$colors.midnightPurple">
                       생성하기
                     </Text>
@@ -951,22 +914,13 @@ export const HomeScreen = memo(() => {
             </AlertDialog.Description>
           </Stack>
           <Stack width="$fluid" flexDirection="row" gap="$size.x2">
-            <Button
-              flex={1}
-              height="$size.x10"
-              bg="$colors.lampYellow"
-              disabled={recordCheckDisabledCondition}
-              pressStyle={{
-                bg: '$colors.lampYellow',
-                opacity: 0.8,
-              }}
-              onPress={() => fetchWeeklyYoasobi()}>
+            <Button flex={1} disabled={recordCheckDisabledCondition} onPress={() => fetchWeeklyYoasobi()}>
               <Text fontWeight="$700" color="$colors.midnightPurple">
                 다시 시도
               </Text>
             </Button>
-            <Button flex={1} height="$size.x10" onPress={() => setHomeScreenAlert(null)}>
-              <Text fontWeight="$700" color="$colors.lampYellow">
+            <Button flex={1} onPress={() => setHomeScreenAlert(null)}>
+              <Text fontWeight="$700" color="$colors.midnightPurple">
                 닫기
               </Text>
             </Button>
@@ -987,22 +941,13 @@ export const HomeScreen = memo(() => {
             기록이 이미 생성됐을 수 있어요. 다시 생성하기 전에 이번 주 기록을 확인해 주세요. 선택한 설정은 유지돼요.
           </AlertDialog.Description>
           <Stack width="$fluid" flexDirection="row" gap="$size.x2">
-            <Button
-              flex={1}
-              height="$size.x10"
-              bg="$colors.lampYellow"
-              disabled={recordCheckDisabledCondition}
-              pressStyle={{
-                bg: '$colors.lampYellow',
-                opacity: 0.8,
-              }}
-              onPress={() => fetchWeeklyYoasobi()}>
+            <Button flex={1} px={0} disabled={recordCheckDisabledCondition} onPress={() => fetchWeeklyYoasobi()}>
               <Text fontWeight="$700" color="$colors.midnightPurple">
                 기록 확인
               </Text>
             </Button>
-            <Button flex={1} height="$size.x10" onPress={() => setHomeScreenAlert(null)}>
-              <Text fontWeight="$700" color="$colors.lampYellow">
+            <Button flex={1} px={0} onPress={() => setHomeScreenAlert(null)}>
+              <Text fontWeight="$700" color="$colors.midnightPurple">
                 닫기
               </Text>
             </Button>

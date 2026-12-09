@@ -1,10 +1,10 @@
-import { Alert, DefaultLayout, Navbar } from '@/components';
+import { Alert, Button, DefaultLayout, Navbar } from '@/components';
 import { useAuth } from '@/providers';
 import { BlurTargetView } from 'expo-blur';
 import { Redirect, Tabs } from 'expo-router';
 import { createRef, RefObject, useCallback, useRef } from 'react';
 import { View } from 'react-native';
-import { Button, Spinner, Stack, Text } from 'tamagui';
+import { Spinner, Stack, Text } from 'tamagui';
 
 export default function TabsLayout() {
   const { session, isReady, hasAppUserError, retryAppUser } = useAuth();
@@ -28,14 +28,7 @@ export default function TabsLayout() {
             <Alert isOpen onClose={retryAppUser} isErrorAlert alertPadding="$size.x4" contentBorderRadius={12}>
               <Stack gap="$size.x3">
                 <Text color="$colors.moonSoftWhite">프로필을 불러오지 못했어요. 다시 시도해 주세요.</Text>
-                <Button
-                  height="$size.x10"
-                  bg="$colors.lampYellow"
-                  pressStyle={{
-                    bg: '$colors.lampYellow',
-                    opacity: 0.8,
-                  }}
-                  onPress={() => retryAppUser()}>
+                <Button onPress={() => retryAppUser()}>
                   <Text fontWeight="$700" color="$colors.midnightPurple">
                     재시도
                   </Text>

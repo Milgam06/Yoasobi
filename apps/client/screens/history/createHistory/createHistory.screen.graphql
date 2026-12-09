@@ -1,0 +1,5 @@
+mutation CreateHistory($input: CreateHistoryInputDto!) {
+  createHistory(input: $input) {
+    historyId
+  }
+}

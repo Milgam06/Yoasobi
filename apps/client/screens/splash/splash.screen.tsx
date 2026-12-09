@@ -1,10 +1,10 @@
-import { Alert, DefaultLayout } from '@/components';
+import { Alert, Button, DefaultLayout } from '@/components';
 import { useAuth } from '@/providers';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { memo, useCallback, useState } from 'react';
 import { useDidUpdate } from 'rooks';
-import { Button, Stack, Text } from 'tamagui';
+import { Stack, Text } from 'tamagui';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
 export const SplashScreen = memo(() => {
@@ -44,8 +44,8 @@ export const SplashScreen = memo(() => {
           contentBorderRadius={12}>
           <Stack gap="$size.x3">
             <Text color="$colors.moonSoftWhite">프로필을 불러오지 못했어요. 다시 시도해 주세요.</Text>
-            <Button height="$size.x10" onPress={retryAppUser}>
-              <Text fontWeight="$700" color="$colors.lampYellow">
+            <Button onPress={retryAppUser}>
+              <Text fontWeight="$700" color="$colors.midnightPurple">
                 재시도
               </Text>
             </Button>
