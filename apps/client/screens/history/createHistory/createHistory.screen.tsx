@@ -65,7 +65,7 @@ export const CreateHistoryScreen = memo(() => {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ pb: navbarHeight + 16 }}>
-          <Stack borderWidth={1} px="$size.x2" gap="$size.x6">
+          <Stack px="$size.x2" gap="$size.x6">
             <Stack width="$fluid" gap="$size.x2">
               <Stack width="$fluid" justify="center">
                 <Text fontSize="$5" fontWeight="$600" onPress={handleReturn} color="$colors.cloudGray">
