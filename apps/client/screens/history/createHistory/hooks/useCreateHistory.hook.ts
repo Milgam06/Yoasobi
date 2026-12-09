@@ -9,7 +9,7 @@ import { getYoasobiFinishedTime, removeHistoryImages } from '../../utils';
 import { uploadHistoryImages } from '../utils';
 
 type IUseCreateHistoryInputProps = {
-  yoasobiId: string;
+  yoasobiId: string | undefined;
   onCreated: () => void;
 };
 
@@ -41,7 +41,10 @@ export const useCreateHistory = ({
   const { userId } = useAuth();
   const { utcDate } = useDateTime();
 
-  const { data, loading, error, refetch } = useGetHistoriesQuery({ fetchPolicy: 'network-only' });
+  const { data, loading, error, refetch } = useGetHistoriesQuery({
+    fetchPolicy: 'network-only',
+    skip: !yoasobiId,
+  });
   const [createHistoryMutation] = useCreateHistoryMutation();
 
   const [note, setNote] = useState<string>('');
@@ -108,7 +111,7 @@ export const useCreateHistory = ({
   }, [refetch]);
 
   const handleCreate = useCallback(async () => {
-    if (creationStatus.current !== 'idle' || !canCreate || !userId) {
+    if (creationStatus.current !== 'idle' || !canCreate || !userId || !yoasobiId) {
       return;
     }
     creationStatus.current = 'creating';
