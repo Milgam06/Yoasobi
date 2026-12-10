@@ -38,8 +38,26 @@ Set `DATABASE_URL`, `SUPABASE_URL`, and `SUPABASE_KEY` in `apps/server/.env`.
 Use the same Supabase project as the client and its public publishable/anon key,
 never a service-role key. Missing auth configuration stops server startup.
 GraphQL requests require `Authorization: Bearer <access_token>`; user IDs come
-from the verified token, not request inputs. `deleteUser` deletes only the app DB
-profile. `getUsers` is disabled for all callers.
+from the verified token, not request inputs. `getUsers` is disabled for all callers.
+
+### Account deletion
+
+Set server-only `SUPABASE_SECRET_KEY` (`sb_secret_...`) and `SUPABASE_HISTORY_BUCKET_ID` (the same
+bucket as the client's `EXPO_PUBLIC_SUPABASE_HISTORY_BUCKET_ID`). Never put the
+secret key in client code or an `EXPO_PUBLIC_` variable. Missing settings
+disable deletion without preventing server startup.
+
+`deleteUser` removes files under the authenticated user's folder (including
+unattached uploads), the app user and cascading schedules/history, then the
+Supabase Auth user. Calls are scoped to the verified user ID. Auth requests also
+check the live user so an unexpired token cannot recreate a deleted account.
+
+Storage, the app DB and Auth do not share a transaction. A failure can leave
+partially deleted data; the UI reports failure and allows an explicit retry.
+DB deletion tolerates an already absent user. Auth deletion is last so a failed
+attempt retains authentication for retry. Do not upload or create records from
+another device during deletion; this flow does not lock concurrent sessions.
+Other buckets or legacy paths outside the user's folder require separate cleanup.
 
 ```bash
 # development
