@@ -298,6 +298,16 @@ export type CreateYoasobiMutationVariables = Exact<{
 
 export type CreateYoasobiMutation = { __typename?: 'Mutation', createYoasobi: { __typename?: 'CreateYoasobiOutputDto', yoasobi: { __typename?: 'YoasobiEntity', id: string, yoasobiDate: string, dayOfWeek: DayOfWeek, alarmTime: string, duration: number, createdAt: string } } };
 
+export type GetProfileRecordsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetProfileRecordsQuery = { __typename?: 'Query', getYoasobisWithHistory: { __typename?: 'GetYoasobisWithHistoryOutputDto', yoasobis: Array<{ __typename?: 'YoasobiWithHistory', id: string, history?: { __typename?: 'YoasobiHistory', id: string } | null }> } };
+
+export type DeleteAccountMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DeleteAccountMutation = { __typename?: 'Mutation', deleteUser: { __typename?: 'DeleteUserOutputDto', success: boolean } };
+
 export const YoasobiFieldsFragmentDoc = gql`
     fragment YoasobiFields on YoasobiEntity {
   id
@@ -612,3 +622,82 @@ export function useCreateYoasobiMutation(baseOptions?: Apollo.MutationHookOption
 export type CreateYoasobiMutationHookResult = ReturnType<typeof useCreateYoasobiMutation>;
 export type CreateYoasobiMutationResult = Apollo.MutationResult<CreateYoasobiMutation>;
 export type CreateYoasobiMutationOptions = Apollo.BaseMutationOptions<CreateYoasobiMutation, CreateYoasobiMutationVariables>;
+export const GetProfileRecordsDocument = gql`
+    query GetProfileRecords {
+  getYoasobisWithHistory {
+    yoasobis {
+      id
+      history {
+        id
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetProfileRecordsQuery__
+ *
+ * To run a query within a React component, call `useGetProfileRecordsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetProfileRecordsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetProfileRecordsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetProfileRecordsQuery(baseOptions?: Apollo.QueryHookOptions<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>(GetProfileRecordsDocument, options);
+      }
+export function useGetProfileRecordsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>(GetProfileRecordsDocument, options);
+        }
+// @ts-ignore
+export function useGetProfileRecordsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>;
+export function useGetProfileRecordsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProfileRecordsQuery | undefined, GetProfileRecordsQueryVariables>;
+export function useGetProfileRecordsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>(GetProfileRecordsDocument, options);
+        }
+export type GetProfileRecordsQueryHookResult = ReturnType<typeof useGetProfileRecordsQuery>;
+export type GetProfileRecordsLazyQueryHookResult = ReturnType<typeof useGetProfileRecordsLazyQuery>;
+export type GetProfileRecordsSuspenseQueryHookResult = ReturnType<typeof useGetProfileRecordsSuspenseQuery>;
+export type GetProfileRecordsQueryResult = Apollo.QueryResult<GetProfileRecordsQuery, GetProfileRecordsQueryVariables>;
+export const DeleteAccountDocument = gql`
+    mutation DeleteAccount {
+  deleteUser {
+    success
+  }
+}
+    `;
+export type DeleteAccountMutationFn = Apollo.MutationFunction<DeleteAccountMutation, DeleteAccountMutationVariables>;
+
+/**
+ * __useDeleteAccountMutation__
+ *
+ * To run a mutation, you first call `useDeleteAccountMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAccountMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAccountMutation, { data, loading, error }] = useDeleteAccountMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDeleteAccountMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAccountMutation, DeleteAccountMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAccountMutation, DeleteAccountMutationVariables>(DeleteAccountDocument, options);
+      }
+export type DeleteAccountMutationHookResult = ReturnType<typeof useDeleteAccountMutation>;
+export type DeleteAccountMutationResult = Apollo.MutationResult<DeleteAccountMutation>;
+export type DeleteAccountMutationOptions = Apollo.BaseMutationOptions<DeleteAccountMutation, DeleteAccountMutationVariables>;
