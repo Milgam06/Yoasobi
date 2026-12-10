@@ -39,7 +39,7 @@ export const RecordComponent = memo<IRecordComponentProps>(
           지금까지의 기록
         </Text>
         <BlurBox px="$size.x4">
-          {!hasError && (
+          {hasError && (
             <Stack gap="$size.x4">
               <Stack gap="$size.x1">
                 <Text fontSize="$5" fontWeight="$700" color="$colors.moonSoftWhite">
@@ -56,7 +56,7 @@ export const RecordComponent = memo<IRecordComponentProps>(
               </Button>
             </Stack>
           )}
-          {!showRecords && (
+          {showRecords && (
             <Stack flexDirection="row">
               {records.map(({ title, count, label }, index) => {
                 const lastIndex = records.length - 1 === index;
