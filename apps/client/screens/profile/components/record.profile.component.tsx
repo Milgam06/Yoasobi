@@ -39,13 +39,15 @@ export const RecordComponent = memo<IRecordComponentProps>(
           지금까지의 기록
         </Text>
         <BlurBox px="$size.x4">
-          {hasError && (
+          {!hasError && (
             <Stack gap="$size.x4">
               <Stack gap="$size.x1">
                 <Text fontSize="$5" fontWeight="$700" color="$colors.moonSoftWhite">
                   기록을 불러오지 못했어요.
                 </Text>
-                <Text color="$colors.profileMuted">연결 상태를 확인하고 다시 시도해 주세요.</Text>
+                <Text fontSize="$3" fontWeight="$500" color="$colors.cloudGray_Lighter">
+                  연결 상태를 확인하고 다시 시도해 주세요.
+                </Text>
               </Stack>
               <Button onPress={onRetry}>
                 <Text fontWeight="$700" color="$colors.midnightPurple">
@@ -54,7 +56,7 @@ export const RecordComponent = memo<IRecordComponentProps>(
               </Button>
             </Stack>
           )}
-          {showRecords && (
+          {!showRecords && (
             <Stack flexDirection="row">
               {records.map(({ title, count, label }, index) => {
                 const lastIndex = records.length - 1 === index;
@@ -73,7 +75,7 @@ export const RecordComponent = memo<IRecordComponentProps>(
                             개
                           </Text>
                         </Text>
-                        <Text fontSize="$3" color="$colors.profileMuted">
+                        <Text fontSize="$3" color="$colors.cloudGray_Lighter">
                           {label}
                         </Text>
                       </Stack>
@@ -93,7 +95,7 @@ export const RecordComponent = memo<IRecordComponentProps>(
             </Stack>
           )}
         </BlurBox>
-        <Text fontSize="$3" fontWeight="$600" color="$colors.profileMuted">
+        <Text fontSize="$3" fontWeight="$600" color="$colors.cloudGray_Lighter">
           {description}
         </Text>
       </Stack>
