@@ -58,6 +58,25 @@ export class SupabaseAuthService {
     ) {
       throw new UnauthorizedException('Invalid access token');
     }
+
+    const { data: userData, error: userError } = await this.supabase.auth
+      .getUser(token)
+      .catch(() => {
+        throw new ServiceUnavailableException(
+          'Authentication service unavailable',
+        );
+      });
+    if (
+      userError &&
+      (isAuthRetryableFetchError(userError) || userError.status >= 500)
+    ) {
+      throw new ServiceUnavailableException(
+        'Authentication service unavailable',
+      );
+    }
+    if (userError || userData.user?.id !== claims.sub) {
+      throw new UnauthorizedException('Invalid access token');
+    }
     return { id: claims.sub };
   }
 }
