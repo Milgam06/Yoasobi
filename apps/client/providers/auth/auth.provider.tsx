@@ -297,13 +297,9 @@ export const AuthProvider = memo<IAuthProviderProps>(({ children }) => {
   }, [readyAppUserRequest, syncAppUser, getExistingUserQuery, createNewUser]);
 
   const signOut = useCallback(async () => {
-    try {
-      const { error } = await supabaseAuth.signOut();
-      if (error) {
-        throw error;
-      }
-    } catch (error) {
-      console.error('로그아웃 실패:', error);
+    const { error } = await supabaseAuth.signOut();
+    if (error) {
+      throw error;
     }
   }, []);
 

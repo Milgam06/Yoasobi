@@ -12,6 +12,8 @@ export const Button = memo(
     px = '$size.x2',
     py = '$size.x1_5',
     bg = '$colors.lampYellow',
+    borderWidth = 0,
+    borderColor = undefined,
     pressStyle,
     children,
     ...props
@@ -24,10 +26,14 @@ export const Button = memo(
         px={px}
         py={py}
         bg={bg}
+        borderWidth={borderWidth}
+        borderColor={borderColor}
         pressStyle={{
           bg,
           opacity: 0.8,
           scale: 0.98,
+          borderWidth,
+          borderColor,
           ...pressStyle,
         }}
         {...props}>

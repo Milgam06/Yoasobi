@@ -8,6 +8,7 @@ const tokens = createTokens({
     moonSoftWhite: '#FDE8D6',
     streetBlack: '#100F1E',
     cloudGray: '#858090',
+    cloudGray_Lighter: '#BEB8C9',
     lampYellow: '#FED896',
     emberRed: '#E67E7E',
   },

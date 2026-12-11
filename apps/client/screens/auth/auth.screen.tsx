@@ -1,4 +1,3 @@
-import * as AppleAuthentication from 'expo-apple-authentication';
 import { Alert, BlurBox, Button, LinearGradientLayout } from '@/components';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Input, ScrollView, Separator, Stack, Text } from 'tamagui';
@@ -222,7 +221,7 @@ const SignUpBox = memo<ISignUpBoxProps>(
           </Text>
         </Stack>
         <Stack gap="$size.x4">
-          {!isPlatformIOS && (
+          {/* {!isPlatformIOS && (
             <Stack>
               <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_UP}
@@ -239,7 +238,7 @@ const SignUpBox = memo<ISignUpBoxProps>(
                 <Separator width="$fluid" borderColor="$colors.cloudGray" />
               </Stack>
             </Stack>
-          )}
+          )} */}
           <BlurBox>
             <Stack width="$fluid" gap="$size.x4">
               <Text fontSize="$7" fontWeight="$600" color="$colors.moonSoftWhite">

@@ -1,5 +1,6 @@
 import { faCalendarDays } from '@fortawesome/free-solid-svg-icons/faCalendarDays';
 import { faHome } from '@fortawesome/free-solid-svg-icons/faHome';
+import { faUser } from '@fortawesome/free-solid-svg-icons/faUser';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from 'expo-router/js-tabs';
 import { memo, RefObject, useContext } from 'react';
@@ -19,6 +20,7 @@ export const Navbar = memo((props: INavbarProps) => {
 
   const isSelectedItemHome = state.index === state.routes.findIndex(({ name }) => name === 'home');
   const isSelectedItemHistory = state.index === state.routes.findIndex(({ name }) => name === 'history');
+  const isSelectedItemProfile = state.index === state.routes.findIndex(({ name }) => name === 'profile');
 
   return (
     <Stack
@@ -79,6 +81,26 @@ export const Navbar = memo((props: INavbarProps) => {
         <FontAwesomeIcon size={22} icon={faCalendarDays} color="#FDE8D6" />
         <Text fontSize="$1" fontWeight="$800" color="$colors.moonSoftWhite">
           HISTORY
+        </Text>
+      </Stack>
+      <Stack
+        flex={1}
+        justify="center"
+        items="center"
+        pt="$size.x2"
+        opacity={isSelectedItemProfile ? 1 : 0.4}
+        onPress={() => navigation.navigate('profile')}
+        animation="200ms"
+        gap="$size.x0_5"
+        {...(isSelectedItemProfile && {
+          shadowColor: '$colors.lampYellow',
+          shadowOpacity: 1,
+          shadowRadius: 14,
+          shadowOffset: { width: 0, height: 4 },
+        })}>
+        <FontAwesomeIcon size={22} icon={faUser} color="#FDE8D6" />
+        <Text fontSize="$1" fontWeight="$800" color="$colors.moonSoftWhite">
+          PROFILE
         </Text>
       </Stack>
     </Stack>
