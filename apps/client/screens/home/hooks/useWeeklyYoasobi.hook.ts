@@ -223,6 +223,7 @@ export const useWeeklyYoasobi = ({
 
   useEffect(() => {
     if (isReady && userId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       requestWeeklyYoasobi();
     }
   }, [userId, isReady, requestWeeklyYoasobi]);
