@@ -1,10 +1,10 @@
-import { Alert, Button, DefaultLayout } from '@/components';
+import { Alert, DefaultLayout } from '@/components';
 import { useAuth } from '@/providers';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { memo, useCallback, useState } from 'react';
 import { useDidUpdate } from 'rooks';
-import { Stack, Text } from 'tamagui';
+import { Stack } from 'tamagui';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
 export const SplashScreen = memo(() => {
@@ -37,20 +37,13 @@ export const SplashScreen = memo(() => {
     <DefaultLayout isBlur onBackgroundLoad={handleLoadBackground}>
       {hasAppUserError && (
         <Alert
+          type="ERROR"
           isOpen={hasAppUserError}
           onClose={retryAppUser}
-          isErrorAlert
-          alertPadding="$size.x4"
-          contentBorderRadius={12}>
-          <Stack gap="$size.x3">
-            <Text color="$colors.moonSoftWhite">프로필을 불러오지 못했어요. 다시 시도해 주세요.</Text>
-            <Button onPress={retryAppUser}>
-              <Text fontWeight="$700" color="$colors.midnightPurple">
-                재시도
-              </Text>
-            </Button>
-          </Stack>
-        </Alert>
+          title="프로필 불러오기 실패"
+          description="프로필을 불러오지 못했어요. 다시 시도해 주세요."
+          closeText="재시도"
+        />
       )}
       <Stack flex={1} justify="center" items="center" gap="$size.x2">
         <Stack

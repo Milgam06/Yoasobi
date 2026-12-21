@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { memo, useCallback, useMemo } from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
-import { AlertDialog, ScrollView, Spinner, Stack, Text } from 'tamagui';
+import { ScrollView, Spinner, Stack, Text } from 'tamagui';
 import { useCreateHistory } from './hooks';
 import { HistoryImageInput, HistoryNoteInput, HistoryTitleInput } from './components';
 
@@ -143,25 +143,12 @@ export const CreateHistoryScreen = memo(() => {
         </ScrollView>
       </KeyboardAvoidingView>
       <Alert
+        type="ERROR"
         isOpen={!!alertMessage}
         onClose={handleCloseAlert}
-        isErrorAlert
-        alertPadding="$size.x3"
-        contentBorderRadius={12}>
-        <Stack gap="$size.x4">
-          <Stack gap="$size.x2">
-            <AlertDialog.Title fontSize="$8" fontWeight="$700" color="$colors.moonSoftWhite">
-              기록 저장 안내
-            </AlertDialog.Title>
-            <AlertDialog.Description color="$colors.moonSoftWhite">{alertMessage}</AlertDialog.Description>
-          </Stack>
-          <Button disabled={!alertMessage} onPress={handleCloseAlert}>
-            <Text fontSize="$5" fontWeight="$700" color="$colors.midnightPurple">
-              확인
-            </Text>
-          </Button>
-        </Stack>
-      </Alert>
+        title="기록 저장 안내"
+        description={`${alertMessage}`}
+      />
     </DefaultLayout>
   );
 });
