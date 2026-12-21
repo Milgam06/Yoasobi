@@ -17,7 +17,7 @@ export const DefaultLayout = memo<IDefaultLayoutProps>(
     return (
       <ImageBackground
         source={require('@/assets/images/BackgroundImage.png')}
-        blurRadius={isBlur ? 12 : 0}
+        blurRadius={isBlur ? 4 : 0}
         style={{ flex: 1, backgroundColor: '#100F1E' }}
         fadeDuration={0}
         resizeMode="cover"
