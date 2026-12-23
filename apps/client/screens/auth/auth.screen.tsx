@@ -9,8 +9,6 @@ export type IAuthScreenProps = {
   authType: IAuthType;
 };
 
-const isPlatformIOS = Platform.OS === 'ios';
-
 export const AuthScreen = memo<IAuthScreenProps>(({ authType }) => {
   const {
     hasAppUserError,

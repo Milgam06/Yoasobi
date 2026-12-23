@@ -141,6 +141,7 @@ export const ProfileScreen = memo(() => {
         title={actionTitle}
         description={actionDescription}
         onConfirm={handleAccountAction}
+        isCloseDisabled={isSubmitting || accountDeletedRef.current}
         isConfirmDisabled={isSubmitting}
         closeText="취소"
         confirmText={isSubmitting ? '처리 중...' : actionLabel}

@@ -30,7 +30,9 @@ export default function TabsLayout() {
               isOpen
               onClose={retryAppUser}
               title="프로필을 불러오지 못했어요"
-              description="다시 시도해 주세요."></Alert>
+              description="다시 시도해 주세요."
+              closeText="재시도"
+            />
           ) : (
             <Spinner size="large" color="$colors.moonSoftWhite" />
           )}
