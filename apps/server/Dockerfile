@@ -31,4 +31,4 @@ COPY --from=builder /repo/apps/server/prisma.config.ts ./prisma.config.ts
 ENV PORT=8686
 EXPOSE 8686
 
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]

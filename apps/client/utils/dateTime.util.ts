@@ -2,6 +2,7 @@ import { DayOfWeek } from '@/libs';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import { Platform } from 'react-native';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -72,6 +73,30 @@ export const getLocalToUtcUtil = ({ localDate, timeZone }: { localDate: Date; ti
 export const getWeekStartDateTimeUtil = ({ utcDate, timeZone }: IUtcUtilInput): Date => {
   const localDate = getUtcToLocalUtil({ utcDate, timeZone });
   const sunday = dayjs.utc(localDate).subtract(localDate.getUTCDay(), 'day').format('YYYY-MM-DD');
+
+  // Workaround for Day.js #2891 on iOS ENV.
+  if (Platform.OS === 'ios') {
+    const utcMidnightTimeStamp = dayjs.utc(sunday).valueOf();
+    const getOffset = (timestamp: number): number => {
+      const local = getUtcToLocalUtil({ utcDate: new Date(timestamp), timeZone });
+      const offset = local.getTime() - timestamp;
+      return offset;
+    };
+
+    const initialOffset = localDate.getTime() - utcDate.getTime();
+    const candidate = utcMidnightTimeStamp - initialOffset;
+    const candidateOffset = getOffset(candidate);
+    if (candidateOffset === initialOffset) {
+      return new Date(candidate);
+    }
+
+    const correctedCandidate = utcMidnightTimeStamp - candidateOffset;
+    const correctedOffset = getOffset(correctedCandidate);
+    const offset = candidateOffset === correctedOffset ? candidateOffset : Math.min(candidateOffset, correctedOffset);
+    const correctedDate = new Date(utcMidnightTimeStamp - offset);
+    return correctedDate;
+  }
+
   const weekStartDate = dayjs.tz(sunday, timeZone).toDate();
   return weekStartDate;
 };
