@@ -7,7 +7,7 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { memo, useCallback, useRef, useState } from 'react';
-import { AlertDialog, ScrollView, Separator, Stack, Text, getTokenValue } from 'tamagui';
+import { ScrollView, Separator, Stack, Text, getTokenValue } from 'tamagui';
 import { RecordComponent, UserDetailComponent } from './components';
 import { useProfileRecords } from './hooks';
 
@@ -134,53 +134,19 @@ export const ProfileScreen = memo(() => {
           </Stack>
         </Stack>
       </ScrollView>
-      <Alert isOpen={!!accountAction} onClose={handleCloseAlert} alertPadding="$size.x4" contentBorderRadius={12}>
-        <Stack gap="$size.x5">
-          <Stack gap="$size.x1">
-            <AlertDialog.Title
-              fontSize="$6"
-              fontWeight="$800"
-              color={isDeleteAction ? '$colors.emberRed' : '$colors.moonSoftWhite'}>
-              {actionTitle}
-            </AlertDialog.Title>
-            <AlertDialog.Description fontSize="$3" fontWeight="$500" color="$colors.moonSoftWhite">
-              {actionDescription}
-            </AlertDialog.Description>
-          </Stack>
-          {!!actionError && (
-            <Stack gap="$size.x0_5">
-              <Text fontSize="$3" fontWeight="$800" color="$colors.emberRed">
-                작업 중 문제가 발생했어요
-              </Text>
-              <Text fontSize="$2" fontWeight="$500" color="$colors.cloudGray">
-                {actionError}
-              </Text>
-            </Stack>
-          )}
-          <Stack flexDirection="row" gap="$size.x2">
-            <Button
-              flex={1}
-              bg="$colors.midnightPurple_Darker"
-              borderWidth={1}
-              borderColor="$colors.cloudGray"
-              disabled={isSubmitting || accountDeletedRef.current}
-              onPress={handleCloseAlert}>
-              <Text fontWeight="$700" color="$colors.moonSoftWhite">
-                취소
-              </Text>
-            </Button>
-            <Button
-              flex={1}
-              bg={isDeleteAction ? '$colors.emberRed' : '$colors.lampYellow'}
-              disabled={isSubmitting}
-              onPress={handleAccountAction}>
-              <Text fontWeight="$700" color="$colors.streetBlack">
-                {isSubmitting ? '처리 중...' : actionLabel}
-              </Text>
-            </Button>
-          </Stack>
-        </Stack>
-      </Alert>
+      <Alert
+        type="SIGN"
+        isOpen={!!accountAction}
+        onClose={handleCloseAlert}
+        title={actionTitle}
+        description={actionDescription}
+        onConfirm={handleAccountAction}
+        isCloseDisabled={isSubmitting || accountDeletedRef.current}
+        isConfirmDisabled={isSubmitting}
+        closeText="취소"
+        confirmText={isSubmitting ? '처리 중...' : actionLabel}
+        errorText={actionError}
+      />
     </DefaultLayout>
   );
 });
