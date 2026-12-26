@@ -10,7 +10,10 @@
     "ios": {
       "bundleIdentifier": "com.milgam.yoasobi",
       "usesAppleSignIn": true,
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.milgam.yoasobi",
