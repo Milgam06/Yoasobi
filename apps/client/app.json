@@ -10,7 +10,10 @@
     "ios": {
       "bundleIdentifier": "com.milgam.yoasobi",
       "usesAppleSignIn": true,
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.milgam.yoasobi",
@@ -63,6 +66,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "59df83fa-a9e7-47a8-ab23-d560a2424fbb"
+      }
+    },
+    "owner": "milgam"
   }
 }
