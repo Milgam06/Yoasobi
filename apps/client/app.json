@@ -63,6 +63,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "59df83fa-a9e7-47a8-ab23-d560a2424fbb"
+      }
+    },
+    "owner": "milgam"
   }
 }
