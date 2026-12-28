@@ -10,7 +10,7 @@ export const Button = memo(
     width,
     height = '$fit',
     px = '$size.x2',
-    py = '$size.x1_5',
+    py = '$size.x2',
     bg = '$colors.lampYellow',
     borderWidth = 0,
     borderColor = undefined,
