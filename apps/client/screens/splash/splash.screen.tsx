@@ -45,7 +45,7 @@ export const SplashScreen = memo(() => {
           closeText="재시도"
         />
       )}
-      <Stack flex={1} justify="center" items="center" gap="$size.x2">
+      <Stack flex={1} justify="center" items="center">
         <Stack
           width="auto"
           bg="$colors.midnightPurple"
@@ -60,8 +60,8 @@ export const SplashScreen = memo(() => {
             colors={['#313252', '#FED896']}
             start={{ x: 0.2, y: 0.2 }}
             end={{ x: 1, y: 1 }}
-            p="$size.x5">
-            <Image source={require('@/assets/images/FullMoon.png')} style={{ width: 160, aspectRatio: 1 }} />
+            p="$size.x2">
+            <Image source={require('@/assets/images/yoru-normal-noBG.png')} style={{ width: 160, aspectRatio: 1 }} />
           </LinearGradient>
         </Stack>
       </Stack>
