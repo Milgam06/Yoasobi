@@ -53,7 +53,7 @@ export const Calendar = memo<ICalendarProps>(({ calendarMonth, onMonthChange, da
               items="center"
               justify="center"
               onPress={offset < 0 ? handlePreviousMonth : handleNextMonth}>
-              <Text color="$colors.cloudGray_Lighter" fontSize="$9" fontWeight="$800">
+              <Text color="$colors.moonSoftWhite" fontSize="$9" fontWeight="$800">
                 {offset < 0 ? '‹' : '›'}
               </Text>
             </Stack>
